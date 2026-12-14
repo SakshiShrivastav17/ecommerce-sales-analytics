@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: novacart-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: novacart_analytics
+      POSTGRES_USER: novacart
+      POSTGRES_PASSWORD: novacart_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - novacart_pg_data:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U novacart -d novacart_analytics"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  novacart_pg_data:

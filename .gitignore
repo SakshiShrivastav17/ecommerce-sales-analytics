@@ -1,0 +1,16 @@
+# Build & Dependencies
+backend/target/
+backend/data/
+backend/.mvn/wrapper/dists/
+frontend/node_modules/
+frontend/dist/
+.m2-cache/
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
+.env
